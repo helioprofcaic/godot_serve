@@ -1,0 +1,32 @@
+[gd_scene load_steps=4 format=3 uid="uid://cu6a6xkkjpxmh"]
+
+[ext_resource type="Script" uid="uid://dvxlf5yyht0go" path="res://player.gd" id="1_xhfnw"]
+[ext_resource type="Texture2D" uid="uid://bw1fkyxpeheey" path="res://assets/sprites/kenney_animal-pack-redux/PNG/Round/bear.png" id="2_kpjcp"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_0rwas"]
+radius = 43.0
+height = 90.0
+
+[node name="Player" type="CharacterBody2D" groups=["player"]]
+script = ExtResource("1_xhfnw")
+
+[node name="Bear" type="Sprite2D" parent="."]
+visible = false
+position = Vector2(1, -2)
+texture = ExtResource("2_kpjcp")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+position = Vector2(1.9999981, -3)
+scale = Vector2(0.5714286, 0.5)
+texture = ExtResource("2_kpjcp")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("CapsuleShape2D_0rwas")
+
+[node name="Camera2D" type="Camera2D" parent="."]
+
+[node name="StatusUpdateTimer" type="Timer" parent="."]
+process_callback = 0
+
+[connection signal="ready" from="StatusUpdateTimer" to="." method="reset_game_world"]
+[connection signal="timeout" from="StatusUpdateTimer" to="." method="get_world_state_from_server"]

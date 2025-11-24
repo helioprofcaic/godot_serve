@@ -1,0 +1,24 @@
+[gd_scene load_steps=4 format=3 uid="uid://dplg0i0v2c03e"]
+
+[ext_resource type="Script" uid="uid://daobnt6m6opp8" path="res://FruitTree.gd" id="1_w2sy0"]
+[ext_resource type="Texture2D" uid="uid://dmmvnc8y5f5cp" path="res://assets/tilesets/Seasonal Tilesets/1 - Grassland/Grassland_entities (16 x 16).png" id="2_j2161"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_n628p"]
+size = Vector2(48, 48)
+
+[node name="FruitTree" type="Area2D"]
+script = ExtResource("1_w2sy0")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+scale = Vector2(3, 3)
+texture = ExtResource("2_j2161")
+region_enabled = true
+region_rect = Rect2(17, 4.5, 49, 65)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+modulate = Color(1, 1, 0.49803922, 1)
+scale = Vector2(3, 3)
+shape = SubResource("RectangleShape2D_n628p")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]
+[connection signal="body_exited" from="." to="." method="_on_body_exited"]

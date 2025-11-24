@@ -1,0 +1,23 @@
+[gd_scene load_steps=4 format=3 uid="uid://cswq8rssgi1x4"]
+
+[ext_resource type="Script" uid="uid://dl2h5sm5tk130" path="res://food.gd" id="1_myikp"]
+[ext_resource type="Texture2D" uid="uid://dwl13f5yq4pbh" path="res://assets/sprites/laranja.png" id="2_sprite"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_myikp"]
+radius = 14.142136
+
+[node name="Food" type="Area2D"]
+script = ExtResource("1_myikp")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+modulate = Color(0.9280528, 0.6862867, 0.60058224, 1)
+position = Vector2(-6, -94)
+texture = ExtResource("2_sprite")
+offset = Vector2(10, 23)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, -99)
+shape = SubResource("CircleShape2D_myikp")
+debug_color = Color(0.7019608, 0.4392157, 0.59607846, 0.7137255)
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]

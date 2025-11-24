@@ -1,0 +1,18 @@
+[gd_scene load_steps=3 format=3 uid="uid://crc8xbkh7q5g8"]
+
+[ext_resource type="Texture2D" uid="uid://dmmvnc8y5f5cp" path="res://assets/tilesets/Seasonal Tilesets/1 - Grassland/Grassland_entities (16 x 16).png" id="1_j2161"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_abcde"]
+size = Vector2(80, 80)
+
+[node name="House" type="StaticBody2D"]
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+scale = Vector2(5, 5)
+texture = ExtResource("1_j2161")
+region_enabled = true
+region_rect = Rect2(96, 0, 80, 80)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+scale = Vector2(5, 5)
+shape = SubResource("RectangleShape2D_abcde")

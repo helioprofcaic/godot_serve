@@ -1,0 +1,85 @@
+[gd_scene load_steps=10 format=3 uid="uid://062ahq0strq0"]
+
+[ext_resource type="PackedScene" uid="uid://cu6a6xkkjpxmh" path="res://Player.tscn" id="1_glv2v"]
+[ext_resource type="Script" uid="uid://b0av5mwg8r35y" path="res://main.gd" id="2_f5k4h"]
+[ext_resource type="Texture2D" uid="uid://cc834326gkmmr" path="res://assets/tilesets/nuvem(56x55).png" id="5_lgr22"]
+[ext_resource type="Texture2D" uid="uid://vlc4mmk3kaul" path="res://assets/tilesets/Seasonal Tilesets/1 - Grassland/Background parts/5 - Sky_color.png" id="7_lgr22"]
+[ext_resource type="PackedScene" uid="uid://d4e7yfmn3m1wi" path="res://Hud.tscn" id="7_trn2v"]
+[ext_resource type="Texture2D" uid="uid://doy6qeb5jp3m0" path="res://assets/tilesets/Seasonal Tilesets/1 - Grassland/Background parts/5 -Terra(580x219)_color.png" id="8_trn2v"]
+[ext_resource type="Texture2D" uid="uid://duaa0a47gpdv" path="res://assets/tilesets/Seasonal Tilesets/1 - Grassland/Background parts/1 - Foreground_scenery.png" id="9_03owx"]
+[ext_resource type="Texture2D" uid="uid://bb62vqv5ib3r8" path="res://assets/tilesets/Seasonal Tilesets/1 - Grassland/Background parts/_Complete_static_BG_(500 x361).png" id="9_20pc6"]
+[ext_resource type="Texture2D" uid="uid://dvpfnsiy137u" path="res://assets/tilesets/em_construcao.png" id="9_wkp8b"]
+
+[node name="Main" type="Node2D"]
+script = ExtResource("2_f5k4h")
+
+[node name="ParallaxBackground" type="ParallaxBackground" parent="."]
+
+[node name="5SkyColor" type="Sprite2D" parent="ParallaxBackground"]
+position = Vector2(575.5, 334.50003)
+scale = Vector2(3.982639, 3.235577)
+texture = ExtResource("7_lgr22")
+
+[node name="Nuvem" type="ParallaxLayer" parent="ParallaxBackground"]
+motion_scale = Vector2(0.2, 0.2)
+
+[node name="Nuvem(56x55)" type="Sprite2D" parent="ParallaxBackground/Nuvem"]
+position = Vector2(1011, 219)
+scale = Vector2(2.4107144, 1.9285715)
+texture = ExtResource("5_lgr22")
+
+[node name="Nuvem(56x55)2" type="Sprite2D" parent="ParallaxBackground/Nuvem"]
+position = Vector2(60, 217)
+texture = ExtResource("5_lgr22")
+
+[node name="HTTPRequest" type="HTTPRequest" parent="."]
+use_threads = true
+
+[node name="WorldObjects" type="Node2D" parent="."]
+
+[node name="Player" parent="." node_paths=PackedStringArray("http_request") instance=ExtResource("1_glv2v")]
+z_index = 10
+position = Vector2(557, 528)
+http_request = NodePath("../HTTPRequest")
+
+[node name="MuroDaPaisagem" type="StaticBody2D" parent="."]
+
+[node name="Paisagem" type="Sprite2D" parent="MuroDaPaisagem"]
+position = Vector2(572.5, 428.5)
+scale = Vector2(4.0034723, 2.3221154)
+texture = ExtResource("9_03owx")
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="MuroDaPaisagem"]
+position = Vector2(73.93121, 0.00012207031)
+scale = Vector2(1.216363, 0.99999976)
+polygon = PackedVector2Array(-67.35754, 629.99994, 1138, 629, 1139, 665, -63.24692, 668.99994)
+
+[node name="HUD" parent="." instance=ExtResource("7_trn2v")]
+
+[node name="5Terra(580x219)Color" type="Sprite2D" parent="."]
+position = Vector2(1108.5, 780)
+scale = Vector2(3.822414, 1)
+texture = ExtResource("8_trn2v")
+
+[node name="5SkyColor" type="Sprite2D" parent="."]
+position = Vector2(1882.8438, 450.06848)
+scale = Vector2(2.919375, 2.482374)
+texture = ExtResource("9_20pc6")
+
+[node name="EmConstrucao" type="Sprite2D" parent="."]
+position = Vector2(568.25, 1290)
+scale = Vector2(0.6091145, 0.7537037)
+texture = ExtResource("9_wkp8b")
+
+[node name="EmConstrucao2" type="Sprite2D" parent="."]
+position = Vector2(3488.0002, 490)
+scale = Vector2(0.96510416, 0.89074075)
+texture = ExtResource("9_wkp8b")
+
+[node name="EmConstrucao3" type="Sprite2D" parent="."]
+position = Vector2(1864, 1323)
+scale = Vector2(0.7572917, 0.7740741)
+texture = ExtResource("9_wkp8b")
+
+[connection signal="hunger_updated" from="Player" to="HUD" method="_on_player_hunger_updated"]
+[connection signal="player_died" from="Player" to="HUD" method="_on_player_died"]

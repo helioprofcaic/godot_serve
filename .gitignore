@@ -1,0 +1,21 @@
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.Python
+env/
+venv/
+.venv/
+
+# Godot
+.godot/
+*.translation
+
+# Godot 4+
+.godot/
+!.godot/user_prefs.cfg
+
+# Godot Mono
+.mono/
+data_*/
